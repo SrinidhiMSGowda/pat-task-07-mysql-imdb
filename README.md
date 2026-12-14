@@ -10,14 +10,23 @@ Create a database called `IMDB` with tables, primary keys, foreign keys and samp
 
 Do the work in the MySQL shell in a terminal. Screenshot each command you run, and push the screenshots and SQL to GitHub. Submit the repo URL.
 
-## Run
-```bash
-mysql -u root -p < schema.sql
-mysql -u root -p IMDB < data.sql
+## Project structure
+```
+.gitignore
+data.sql
+queries.sql
+schema.sql
+verify_sqlite.py
 ```
 
-## Checklist
-- [ ] Every relationship in the brief has tables + PK/FK
-- [ ] Sample data inserted
-- [ ] Screenshots of each command run in the MySQL shell in `screenshots/`
-- [ ] Pushed to GitHub, URL submitted on Zen
+## Setup & run
+```bash
+mysql -u root -p < schema.sql      # creates the IMDB database + tables
+mysql -u root -p < data.sql        # sample rows
+mysql -u root -p < queries.sql     # one query per relationship
+python3 verify_sqlite.py           # optional offline check with SQLite
+```
+
+## Notes
+- Run the three files from the **MySQL shell** and take a screenshot of each command + output into `screenshots/` (required by the task).
+- `movie_artist_roles` uses the key (movie, artist, role), so one artist can hold several roles in the same film (e.g. Rishab Shetty: actor, director and writer of Kantara).
